@@ -1,0 +1,52 @@
+:root {
+  --bg: #f5f6fa; --card: #fff; --text: #1d2433; --muted: #6b7385; --border: #e2e5ee;
+  --primary: #2f5bea; --primary-text: #fff;
+  --livre: #1f9d55; --parcial: #d98a00; --cheia: #d64545; --desc: #8b93a5;
+  --radius: 12px;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #12151c; --card: #1b1f2a; --text: #e8ebf3; --muted: #9aa3b8; --border: #2b3141; --primary: #5b82ff; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; background: var(--bg); color: var(--text); }
+.app { max-width: 1000px; margin: 0 auto; padding: 0 16px 48px; }
+.topbar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 16px 0; }
+.topbar h1 { font-size: 1.25rem; margin: 0; margin-right: auto; }
+.topbar h1 span { color: var(--primary); }
+.topbar nav, .user { display: flex; gap: 6px; align-items: center; }
+button { font: inherit; cursor: pointer; border: 1px solid var(--border); background: var(--card); color: var(--text); padding: 7px 12px; border-radius: 8px; }
+button:hover:not(:disabled) { border-color: var(--primary); }
+button:disabled { opacity: .5; cursor: not-allowed; }
+button.active { background: var(--primary); color: var(--primary-text); border-color: var(--primary); }
+button.primary { background: var(--primary); color: var(--primary-text); border-color: var(--primary); }
+button.ghost { background: transparent; }
+button.link { background: none; border: none; color: var(--primary); padding: 4px 0; text-align: left; }
+input, select { font: inherit; padding: 8px 10px; border: 1px solid var(--border); border-radius: 8px; background: var(--bg); color: var(--text); width: 100%; }
+label { display: flex; flex-direction: column; gap: 4px; font-size: .85rem; color: var(--muted); }
+.card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; }
+.grid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); margin-top: 14px; }
+.filters { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); align-items: center; }
+.check { flex-direction: row; align-items: center; color: var(--text); }
+.check input { width: auto; }
+.space { display: flex; flex-direction: column; gap: 10px; }
+.space h3, .card h3 { margin: 0 0 2px; font-size: 1.05rem; }
+.space-head { display: flex; justify-content: space-between; gap: 10px; align-items: flex-start; }
+.badge { font-size: .75rem; font-weight: 600; padding: 4px 9px; border-radius: 999px; color: #fff; white-space: nowrap; }
+.badge.livre { background: var(--livre); } .badge.parcialmente-ocupada { background: var(--parcial); }
+.badge.cheia { background: var(--cheia); } .badge.desconhecido { background: var(--desc); }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; }
+.tags span { font-size: .78rem; background: var(--bg); border: 1px solid var(--border); border-radius: 999px; padding: 3px 9px; }
+.report { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: .85rem; }
+.report > span { color: var(--muted); }
+.muted { color: var(--muted); } .small { font-size: .82rem; margin: 0; }
+.error { color: var(--cheia); } .empty { text-align: center; color: var(--muted); padding: 32px 0; }
+.auth { max-width: 380px; margin: 24px auto; display: flex; flex-direction: column; gap: 12px; }
+.newsession { display: flex; flex-direction: column; gap: 10px; margin-top: 8px; }
+.row { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+.daytabs { display: flex; gap: 4px; flex-wrap: wrap; margin: 6px 0; }
+.daytabs button { padding: 3px 8px; font-size: .78rem; }
+.bars { display: flex; gap: 3px; align-items: flex-end; height: 110px; }
+.bar-col { flex: 1; display: flex; flex-direction: column; align-items: center; height: 100%; font-size: .65rem; color: var(--muted); }
+.bar-track { flex: 1; width: 100%; display: flex; align-items: flex-end; }
+.bar { width: 100%; border-radius: 3px 3px 0 0; }
+.bar.low { background: var(--livre); } .bar.mid { background: var(--parcial); } .bar.high { background: var(--cheia); } .bar.none { background: var(--border); }
