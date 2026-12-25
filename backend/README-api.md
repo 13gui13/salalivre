@@ -2,14 +2,6 @@
 
 API REST (Node.js + Express + MongoDB) para consultar e atualizar, de forma colaborativa, a disponibilidade dos espaços de estudo da ESTG/IPVC.
 
-## Arrancar
-
-```bash
-npm install
-npm run seed             # (opcional) admin + espaços de exemplo
-npm run dev              # http://localhost:3000  ->  docs em /docs
-```
-
 ## Funcionalidades (ligadas ao projeto)
 
 | Necessidade | Endpoint |
@@ -32,13 +24,3 @@ npm run dev              # http://localhost:3000  ->  docs em /docs
 
 Build: `npm install` · Start: `npm start` · variáveis: `MONGODB_URI`, `JWT_SECRET`, `CORS_ORIGIN` (URL do front-end), opcionalmente `ALLOWED_EMAIL_DOMAIN`.
 No Atlas, em Network Access, permite o IP do Render (ou `0.0.0.0/0` em fase de testes).
-
-## Exemplo rápido
-
-```bash
-curl -X POST localhost:3000/api/auth/register -H 'Content-Type: application/json' \
-  -d '{"name":"Gui","email":"gui@exemplo.pt","password":"12345678"}'
-# usar o token devolvido:
-curl -X POST localhost:3000/api/spaces/<ID>/reports -H "Authorization: Bearer <TOKEN>" \
-  -H 'Content-Type: application/json' -d '{"status":"livre"}'
-```

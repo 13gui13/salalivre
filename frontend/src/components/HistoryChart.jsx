@@ -1,13 +1,13 @@
 import { useEffect, useState } from 'react';
 import { api } from '../api.js';
 
-const DAYS = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb']; // índice = dayOfWeek - 1
-const HOURS = Array.from({ length: 15 }, (_, i) => i + 8); // 08h–22h
+const DAYS = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'];
+const HOURS = Array.from({ length: 15 }, (_, i) => i + 8);
 
 export default function HistoryChart({ spaceId }) {
   const [data, setData] = useState(null);
   const [error, setError] = useState('');
-  const [day, setDay] = useState(new Date().getDay() + 1); // hoje (1=domingo)
+  const [day, setDay] = useState(new Date().getDay() + 1);
 
   useEffect(() => {
     api(`/spaces/${spaceId}/occupancy-history?days=30`)

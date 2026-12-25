@@ -8,7 +8,6 @@ class HttpError extends Error {
   }
 }
 
-// Evita ter try/catch em todas as rotas async
 const wrap = (fn) => (req, res, next) => Promise.resolve(fn(req, res, next)).catch(next);
 
 function auth(req, _res, next) {
@@ -38,7 +37,6 @@ function notFound(_req, _res, next) {
   next(new HttpError(404, 'Rota não encontrada.'));
 }
 
-// eslint-disable-next-line no-unused-vars
 function errorHandler(err, _req, res, _next) {
   if (err.name === 'ValidationError') {
     return res.status(400).json({ error: Object.values(err.errors).map((e) => e.message).join('; ') });

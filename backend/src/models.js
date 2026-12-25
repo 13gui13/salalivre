@@ -27,14 +27,12 @@ const spaceSchema = new Schema(
     noiseLevel: { type: String, enum: ['silencioso', 'moderado', 'ruidoso'], default: 'moderado' },
     hasOutlets: { type: Boolean, default: false },
     suitableFor: { type: [String], enum: ['individual', 'grupo'], default: ['individual'] },
-    // Último estado reportado pela comunidade
     status: { type: String, enum: STATUSES },
     statusUpdatedAt: { type: Date },
   },
   { timestamps: true, collection: 'espacos' }
 );
 
-// Cada reporte alimenta o estado atual e o histórico de ocupação
 const reportSchema = new Schema(
   {
     space: { type: Schema.Types.ObjectId, ref: 'Space', required: true, index: true },

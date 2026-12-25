@@ -5,7 +5,6 @@ const { HttpError, wrap, auth, adminOnly, validId } = require('../middleware');
 
 const ttlMs = () => (Number(process.env.STATUS_TTL_MIN) || 60) * 60 * 1000;
 
-// Um reporte antigo deixa de ser fiável -> "desconhecido"
 function present(space) {
   const obj = space.toJSON();
   const fresh = space.statusUpdatedAt && Date.now() - space.statusUpdatedAt.getTime() < ttlMs();
@@ -16,7 +15,6 @@ function present(space) {
 const SPACE_FIELDS = ['name', 'building', 'floor', 'type', 'capacity', 'noiseLevel', 'hasOutlets', 'suitableFor'];
 const pick = (body) => Object.fromEntries(SPACE_FIELDS.filter((k) => k in body).map((k) => [k, body[k]]));
 
-// ---------- Espaços ----------
 router.get(
   '/',
   wrap(async (req, res) => {
@@ -83,7 +81,6 @@ router.delete(
   })
 );
 
-// ---------- Reportes (informação colaborativa) ----------
 const reportLimiter = rateLimit({
   windowMs: 60 * 1000,
   limit: 20,
@@ -105,7 +102,6 @@ router.post(
     const space = await Space.findById(req.params.id);
     if (!space) throw new HttpError(404, 'Espaço não encontrado.');
 
-    // Anti-spam: 1 reporte por utilizador/espaço a cada 2 minutos
     const recent = await Report.findOne({
       space: space._id,
       user: req.user.id,
@@ -128,12 +124,10 @@ router.get(
   wrap(async (req, res) => {
     const limit = Math.min(Number(req.query.limit) || 20, 100);
     const reports = await Report.find({ space: req.params.id }).sort({ createdAt: -1 }).limit(limit);
-    res.json(reports); // sem dados do utilizador por privacidade
+    res.json(reports);
   })
 );
 
-// ---------- Histórico de ocupação ----------
-// Ocupação média (0-100%) por dia da semana e hora, com base nos reportes
 router.get(
   '/:id/occupancy-history',
   validId(),

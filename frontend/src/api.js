@@ -1,4 +1,4 @@
-// Em dev usa o proxy do Vite (/api). Em produção define VITE_API_URL.
+// Para ja usamos o proxy do Vite. Depois perto do fim da entrega vamos usar o VITE_API_URL.
 const BASE = (import.meta.env.VITE_API_URL || '') + '/api';
 
 export async function api(path, { method = 'GET', body, token } = {}) {

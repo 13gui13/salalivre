@@ -1,4 +1,3 @@
-// Dados de exemplo para testar. Ajusta os espaços aos reais da ESTG.
 require('dotenv').config();
 const mongoose = require('mongoose');
 const bcrypt = require('bcryptjs');

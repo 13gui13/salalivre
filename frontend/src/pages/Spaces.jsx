@@ -25,7 +25,7 @@ export default function Spaces({ goLogin }) {
 
   useEffect(() => {
     load();
-    const t = setInterval(load, 60000); // atualização automática a cada minuto
+    const t = setInterval(load, 60000);
     return () => clearInterval(t);
   }, [load]);
 

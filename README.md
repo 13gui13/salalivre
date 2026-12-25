@@ -1,18 +1,48 @@
 # SalaLivre ESTG
 
-```
-salalivre/
-├── backend/    API REST (Node + Express + MongoDB) — docs Swagger em /docs
-└── frontend/   Interface web (React + Vite, JavaScript)
-```
+Aplicação web colaborativa para consultar e atualizar, em tempo real, a disponibilidade dos espaços de estudo da ESTG/IPVC.
 
-## 1. Instalar
-```bash
-npm run install:all
-```
+## Grupo
+- **Grupo:** [G30]
+- **Representante:** [Guilherme Barbosa]
+- **Elementos:** [Guilherme Barbosa], [Guilherme Teixeira]
 
-## 2. Correr (2 terminais, na raiz)
-```bash
-npm run dev:api     # http://localhost:3000  (Swagger: /docs)
-npm run dev:web     # http://localhost:5173  ← abre este
-```
+## Testar o protótipo
+- **Aplicação:** []
+- **Documentação da API (Swagger):** []
+
+
+
+**Conta de demonstração**
+- Email: `[admin@salalivre.local]`
+- Password: `[admin12345]`
+
+Também é possível criar uma conta nova no separador "Entrar".
+
+## Como utilizar
+1. Abrir a aplicação. A lista de **Espaços** é pública e pode ser filtrada por estado, ruído, individual/grupo e tomadas.
+2. Entrar com a conta de demonstração.
+3. Num espaço, usar **Livre / Parcial / Cheia** para reportar o estado atual.
+4. Clicar em **Ver horas de maior afluência** para ver o histórico de ocupação por dia da semana.
+5. No separador **Sessões de estudo**: criar uma sessão, juntar-se a uma existente ou sair.
+
+## Funcionalidades
+- Listagem de espaços com estado atual e filtros
+- Atualização colaborativa do estado dos espaços (reportes dos estudantes)
+- Estado expira ao fim de 60 min sem reportes ("Sem informação recente")
+- Histórico de ocupação por hora e dia da semana
+- Sessões de estudo com limite de participantes
+- Registo e autenticação (JWT, passwords com hash bcrypt)
+- API REST documentada com Swagger
+
+## Limitações conhecidas
+- O estado depende da participação dos utilizadores; sem reportes recentes aparece "sem informação"
+- Não há verificação de email nem recuperação de password
+- Sem notificações nem aplicação móvel nativa
+- O histórico só é útil depois de haver reportes suficientes
+
+## Tecnologias
+React + Vite · Node.js + Express · MongoDB Atlas · Render · Vercel
+
+## Executar localmente
+Ver `backend/README-api.md`. Resumo: `npm run install:all`, configurar `backend/.env`, `npm run seed`, `npm run dev:api` e `npm run dev:web`.
