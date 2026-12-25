@@ -8,8 +8,8 @@ Aplicação web colaborativa para consultar e atualizar, em tempo real, a dispon
 - **Elementos:** [Guilherme Barbosa], [Guilherme Teixeira]
 
 ## Testar o protótipo
-- **Aplicação:** []
-- **Documentação da API (Swagger):** []
+- **Aplicação:** [https://salalivre-1.onrender.com]
+- **Documentação da API (Swagger):** [https://salalivre.onrender.com/docs]
 
 
 
